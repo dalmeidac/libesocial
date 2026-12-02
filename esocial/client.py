@@ -129,11 +129,13 @@ class WSClient(object):
         self.batch = []
         self.event_ids = []
 
-    def add_event(self, event, gen_event_id=False):
+    def add_event(self, event, gen_event_id=False, sign=True):
         if not isinstance(event, etree._ElementTree):
             raise ValueError('Not an ElementTree instance!')
         if not (self.employer_id and self.sender_id and self.cert_data):
             raise Exception('In order to add events to a batch, employer_id, sender_id, pfx_file and pfx_passw are needed!')
+        if not sign and gen_event_id:
+            raise ValueError('Não é possível gerar um novo Id para um evento já assinado')
         if len(self.batch) < self.max_batch_size:
             # Normally, the element with Id attribute is the first one
             event_tag = event.getroot().getchildren()[0]
@@ -141,8 +143,8 @@ class WSClient(object):
             if gen_event_id:
                 event_id = self._event_id()
                 event_tag.set('Id', event_id)
-            # Signing...
-            event_signed = xml.sign(event, self.cert_data)
+            # Signing (or using a pre-signed XML, e.g. signed with A3)
+            event_signed = xml.sign(event, self.cert_data) if sign else event
             # Validating
             xml.XMLValidate(event_signed).validate()
             # Adding the event to batch

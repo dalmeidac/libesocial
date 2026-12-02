@@ -19,7 +19,7 @@ from esocial.events import build_and_sign, build_event, gerar_id_evento
 from esocial.templates import s2210, s2220, s2240, s2299
 from esocial.utils import pkcs12_data
 
-from esocial.tests import here
+from esocial.tests import here, ws_factory
 
 
 EMPREGADOR = {"tpInsc": 1, "nrInsc": "12345678901234"}
@@ -171,6 +171,16 @@ def test_build_s2299():
         },
     )
     xml.XMLValidate(xml.sign(tree, _cert())).validate()
+
+
+def test_add_presigned_event():
+    ws = ws_factory()
+    evt = xml.load_fromfile(os.path.join(here, "xml", "S-2220-vS-1.3.xml"))
+    event_id, event_signed = ws.add_event(evt, sign=False)
+    assert event_id == "ID1234567890123456789012345678901234"
+    assert len(ws.batch) == 1
+    batch = ws._make_send_envelop(1)
+    ws.validate_envelop("send", batch)
 
 
 def test_build_with_generated_id():
