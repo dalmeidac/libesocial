@@ -8,7 +8,48 @@ Biblioteca em Python para lidar com os processos do [eSocial](https://www.gov.br
 
 Apesar desta biblioteca ter sido desenvolvida para lidar especialmente com os eventos de SST (Saúde e Segurança do Trabalho), nada impede que ela possa ser utilizada para enviar/validar quaisquer dos eventos disponíveis no projeto eSocial.
 
-No momento só é possível utilizar assinaturas do tipo `A1` em arquivos no formato `PKCS#12` (geralmente arquivos com extensão `.pfx` ou `.p12`).
+## Leiaute S-1.3 e geração de XML
+
+Esta versão (branch `s-1.3`) está atualizada para o **leiaute S-1.3** (NT 08/2026) e inclui:
+
+- XSDs oficiais do eSocial S-1.3 em `esocial/xsd/vS-1.3`;
+- envelope de lote do Pacote de Comunicação v1.6;
+- geração de XML a partir de dicionários Python (`esocial.events.build_event`);
+- templates para **S-2210 (CAT)**, **S-2220 (ASO)**, **S-2240 (riscos)** e **S-2299 (desligamento)** em `esocial.templates`;
+- CLI para gerar, validar, assinar, enviar e consultar eventos.
+
+Exemplo de geração do S-2220:
+
+```python
+from esocial.templates import s2220
+
+tree = s2220(
+    empregador={"tpInsc": 1, "nrInsc": "12345678000199"},
+    cpf_trab="12345678901",
+    matricula="0001",
+    tp_exame_ocup="1",
+    aso={
+        "dtAso": "2026-12-01",
+        "resAso": "1",
+        "exame": [{"dtExm": "2026-11-30", "procRealizado": "0101", "ordExame": "1"}],
+        "medico": {"nmMed": "Medico Exemplo", "nrCRM": "12345", "ufCRM": "SP"},
+    },
+)
+```
+
+O XML gerado fica **sem assinatura** (o XSD oficial exige a assinatura). Use `esocial.events.build_and_sign(...)` ou o comando `sign` da CLI para assinar e validar.
+
+### CLI
+
+```bash
+python -m esocial.cli build S-2220 --data dados.json --out evento.xml
+python -m esocial.cli sign evento.xml --pfx cert.pfx --password senha --out assinado.xml --validate
+python -m esocial.cli validate assinado.xml
+python -m esocial.cli send --pfx cert.pfx --password senha \
+  --employer-tp 1 --employer-nr 12345678000199 --event assinado.xml --target tests
+```
+
+No momento só é possível utilizar assinaturas do tipo `A1` em arquivos no formato `PKCS#12` (geralmente arquivos com extensão `.pfx` ou `.p12`). Para **A3** (token/cartão), a alternativa é assinar o XML em uma ferramenta local com o token e enviar o XML já assinado para validação/transmissão; o suporte nativo a PKCS#11 não está incluído.
 
 # Instalação
 

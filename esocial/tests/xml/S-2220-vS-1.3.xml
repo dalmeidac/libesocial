@@ -1,0 +1,81 @@
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtMonit/v_S_01_03_00">
+    <evtMonit Id="ID1234567890123456789012345678901234">
+        <ideEvento>
+            <indRetif>2</indRetif>
+            <nrRecibo>1.1.1234567890123456789</nrRecibo>
+            <tpAmb>2</tpAmb>
+            <procEmi>1</procEmi>
+            <verProc>v_S_01_03_00</verProc>
+        </ideEvento>
+        <ideEmpregador>
+            <tpInsc>1</tpInsc>
+            <nrInsc>12345678901234</nrInsc>
+        </ideEmpregador>
+        <ideVinculo>
+            <cpfTrab>12345678901</cpfTrab>
+            <matricula>123456</matricula>
+        </ideVinculo>
+        <exMedOcup>
+            <tpExameOcup>1</tpExameOcup>
+            <aso>
+                <dtAso>2018-04-01</dtAso>
+                <resAso>1</resAso>
+                <exame>
+                    <dtExm>2018-03-25</dtExm>
+                    <procRealizado>1234</procRealizado>
+                    <ordExame>2</ordExame>
+                </exame>
+                <exame>
+                    <dtExm>2018-03-20</dtExm>
+                    <procRealizado>4321</procRealizado>
+                    <ordExame>2</ordExame>
+                </exame>
+                <medico>
+                    <nmMed>Menino Juka</nmMed>
+                    <nrCRM>12345678</nrCRM>
+                    <ufCRM>SC</ufCRM>
+                </medico>
+            </aso>
+            <respMonit>
+                <nmResp>Juca Bala</nmResp>
+                <nrCRM>12345678</nrCRM>
+                <ufCRM>SC</ufCRM>
+            </respMonit>
+        </exMedOcup>
+    </evtMonit>
+<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI=""><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>ubAdqsUCWXHeXEnxg7nbG1YG2wKaJ3+cX0IvhGv4nvI=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>Tvr/ZiFSuOr3rllH2xKdc0IH/zTQd8boej4BDEhJuenSjz7BA7LRDlH8f2dwbWrdi5oMCOgMhNouhpHbfH0ZKR8AUWsZcDUC6f2adOHMjNoaaMH4023k4Cb8vgOZmyCNN8A0hI9OQ5naaNwB5+C5aZmbdvs4a3oAuUaOdS1r0JX8eO9CdKogncR3OMcqkjHdxvLCsCdk8m/KAvZcaWXfAM7RuMwmS6+fHcXca4yUWcE/E7wwhZTiTjCTIXHLO8waJU/8faZnasFzRqNBQHqNwfYEVu2liOP8/gQi89KyHWUASBejkPchgo/PAitEMez00jh/7+Yt1FxLp57XaA+B/mH3SQZVgPhinyMfjkylH4qSl2LXFAwwnyWZygIKx2CBo2PKWfFmTfPDmws8Cs8I8U2SSoG3mErcBVsFaL+Qoe0kRPVjCFxiCnyjwI50isdDa/mTjibMcW1kvvSO+E/HfIrBptSGY5rV2kpJFBn/GMKjFcX8c+JOXyZ3/AKEe+p1L8pwLctaa6bL0VT6tBJmpt83TO7sqX9iC7zv68FFzTyjZE88tsDcuZy8I1bVvBwxKl6opU9a4DczWWQjeAABSlY8CcLdg/yn/YL40qMA0Gq2Z4Grg7KPrAeiARzz8Q61+kzd4m4mjmtqKH9r1/lFrilPdZoLjPbhP0wU+KWjFCo=</ds:SignatureValue><ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIGZTCCBE2gAwIBAgIURg81EZwhtdtyAIxLwMqX1dyBIiYwDQYJKoZIhvcNAQEL
+BQAwgcAxCzAJBgNVBAYTAkJSMRcwFQYDVQQIDA5TYW50YS1DYXRhcmluYTEQMA4G
+A1UEBwwHU2FvSm9zZTEnMCUGA1UECgweUXVhbGl0YSBTYXVkZSBlIFNlZ3VyYW5j
+YSBMdGRhMQ8wDQYDVQQLDAZIZWFsdGgxIjAgBgNVBAMMGVF1YWxpdGEgU2F1ZGUg
+ZSBTZWd1cmFuY2ExKDAmBgkqhkiG9w0BCQEWGWdpdGh1YkBxdWFsaXRhbWFpcy5j
+b20uYnIwIBcNMjMwMTMxMTkwNDAwWhgPMjA1MDA2MTcxOTA0MDBaMIHAMQswCQYD
+VQQGEwJCUjEXMBUGA1UECAwOU2FudGEtQ2F0YXJpbmExEDAOBgNVBAcMB1Nhb0pv
+c2UxJzAlBgNVBAoMHlF1YWxpdGEgU2F1ZGUgZSBTZWd1cmFuY2EgTHRkYTEPMA0G
+A1UECwwGSGVhbHRoMSIwIAYDVQQDDBlRdWFsaXRhIFNhdWRlIGUgU2VndXJhbmNh
+MSgwJgYJKoZIhvcNAQkBFhlnaXRodWJAcXVhbGl0YW1haXMuY29tLmJyMIICIjAN
+BgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAuxPYKYUI33TAs6pd6z/MW5Yvy+5E
+JVwM62/UTir6ZIABHQBCJxl/yT6l2SSNAzY2m1Vc6gd1ziVoRyfCl445iqmq4b4B
+M2q2A79Eo/hvtRBILBVfbdFP8a27EEttsiVkBP9BZoFLZJ5Btc1lHWRbz238IU08
+W3diNdxexRU69hDDrZpTz5M/hpJTITkUHwJcv6raFWoQ6Mt2mCRffw/LAC/1Iczx
+HpwEqagbsJDw9EvAgvU4Qn3/VzQInYyA7WRbhKrTZ4BA0zGVSz4PNWySHyvv1LJp
+bBzSwvMEbGQlrT6h31bB2NpKeQLML6MKlXpvEi1kv8YJ4ZNV+ZfS5bKJUbZBd5pE
+Y9MgZsEbLGg6cxG+eOHgzcfMnBVBeFIRoMPz/D7l5BfUTKTVDJ7aXlRach2P9C52
+UFeHFFI8MunLOeyS8s7Ul0HEiGO7Wsa/BUpKRt1Mp5hDe9FEpJzmoXM8xDpWAxXj
+jPD8KJuS4+8PjIyOl8h9ofreszzwyhV1Va5SyD6eCMwZVM1ccxMnBIpLoCOraLl7
++QdIkN/H0HXPqGHFqpRgMSk5V7FNszpsLe5Pqb+wE2ixTfHUjcIPlHmhi/Cygh5Q
+SrhwedV2NzEiIRXax3t+pebOYiIKw9ICf76MroLdhiLQ3BScEeM7NsCcCL5dCQ49
+xIp2drXCK9qAZCsCAwEAAaNTMFEwHQYDVR0OBBYEFDLPjew2qgrxji3CZQb1+5bC
+hNEBMB8GA1UdIwQYMBaAFDLPjew2qgrxji3CZQb1+5bChNEBMA8GA1UdEwEB/wQF
+MAMBAf8wDQYJKoZIhvcNAQELBQADggIBAIZSKBrP8WJtVb/g1iTu89Lijdkc+hjm
+YNnS3lh0TOlU5+yxaLYVUVBnQBuGVihF32W60peA0TgwiMQj14S9IfEjX8ec5GhI
+q2hrgV5ifwuqgdY5UCeD5KH2A2XjVX53QWdXCnBDfQK33WBBWU8Z4IMvemiFcTUG
+8begcO/Q0XwGmvLJQagjr01afEJYuRqRHFMfDlg9KxbypjlbkrLB8Mv+uSDEsVsn
+xNuEcAlk64yNfFFCtBsBrM/eqnTltDOAI+5mjWhThSLnyQhzL7u9F1bEq9Hqx61a
+VKfb6mAP1dmF6hckokc5kAZE1TzlvTeixdSnczhdGqhFIduMlh1ZM5sDFLdhrXdq
+d6/oJiwHI48OGOiZmgvBsl/LnT84ZOY3DuxbKtOaz39whnwuOg6PouF1iADtHQyE
+v/RBVBB5L0OHl7R9WxVj5vVG4RcSaRAGbYUgKflV9mbqsxvmnzvLsRtOoEYjvzmo
+7QvkVXlAUsAPB3irvtUx9uZFF+8gOv6Lnd0gR84rkecCbX1cVgO4Qj8t6TBfz5QY
+LGZ4QQrIpE2mbgXrZYw9W7DHGDWWixX2yRSuVhM1uO5J9poeYZji9aAYsP5uhPgh
+Pe2OpuOkR7yBTdpfROBlabhOQvP+T90vvUVkEgGBrQWbXDzaIZYVieHfCP47SBNX
+chBOlkTFS0+B
+</ds:X509Certificate></ds:X509Data></ds:KeyInfo></ds:Signature></eSocial>

@@ -18,10 +18,11 @@ Module with functions and classes to validate and sign eSocial XML events and
 access eSocial government webservices to send and retrieve events batchs.
 """
 
-__version__ = '0.1.2'
+__version__ = '0.2.0'
 
+# Leiaute atual do eSocial (NT 08/2026).
 # __esocial_version__ = '2.5.00'
-__esocial_version__ = 'S-1.2'
+__esocial_version__ = 'S-1.3'
 
 __xsd_versions__ = {
     'send': {
@@ -37,7 +38,7 @@ __xsd_versions__ = {
         'xsd': 'RetornoEnvioLoteEventos-v{}.xsd',
     },
     'event_return': {
-        'version': '1.2.1',
+        'version': '1.3.0',
         'xsd': 'RetornoEvento-v{}.xsd'
     },
     'process_return': {
